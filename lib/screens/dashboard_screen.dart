@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../brand.dart';
 import '../store.dart';
 import '../widgets.dart';
 
@@ -17,7 +18,19 @@ class DashboardScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('SamaSuccess')),
+      appBar: AppBar(
+        title: Row(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: Image.asset('assets/emblem.png', width: 36, height: 36),
+            ),
+            const SizedBox(width: 10),
+            const Text('SamaSuccess',
+                style: TextStyle(fontWeight: FontWeight.bold)),
+          ],
+        ),
+      ),
       body: ListenableBuilder(
         listenable: store,
         builder: (context, _) {
@@ -36,8 +49,8 @@ class DashboardScreen extends StatelessWidget {
                       style: theme.textTheme.headlineSmall
                           ?.copyWith(fontWeight: FontWeight.bold)),
                   const SizedBox(height: 6),
-                  Text('Planifie. Concentre-toi. Réussis.',
-                      style: theme.textTheme.titleMedium),
+                  const SizedBox(height: 4),
+                  const Slogan(),
                   const SizedBox(height: 12),
                   Container(
                     padding: const EdgeInsets.all(20),
@@ -45,7 +58,7 @@ class DashboardScreen extends StatelessWidget {
                       gradient: const LinearGradient(
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
-                        colors: [Color(0xFF0F766E), Color(0xFF4338CA)],
+                        colors: [green, navy],
                       ),
                       borderRadius: BorderRadius.circular(24),
                     ),
@@ -95,7 +108,7 @@ class DashboardScreen extends StatelessWidget {
                           child: FilledButton.icon(
                             style: FilledButton.styleFrom(
                               backgroundColor: Colors.white,
-                              foregroundColor: const Color(0xFF134E4A),
+                              foregroundColor: navy,
                             ),
                             onPressed: () => onOpenTab(3),
                             icon: const Icon(Icons.play_arrow),

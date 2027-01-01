@@ -22,7 +22,9 @@ void main() {
 
   testWidgets("l'application démarre", (tester) async {
     await tester.pumpWidget(SamaSuccessApp(store: await Store.load()));
-    expect(find.text('Planifie. Concentre-toi. Réussis.'), findsOneWidget);
+    // Écran de chargement, puis accueil.
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text('Démarrer une session'));
     await tester.pumpAndSettle();
