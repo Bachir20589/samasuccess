@@ -26,6 +26,8 @@ class SamaSuccessApp extends StatelessWidget {
       useMaterial3: true,
       colorScheme: scheme,
       scaffoldBackgroundColor: scheme.surface,
+      navigationBarTheme:
+          NavigationBarThemeData(backgroundColor: scheme.surface),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size(140, 48),
