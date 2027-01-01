@@ -32,6 +32,12 @@ class TasksScreen extends StatelessWidget {
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 88),
             children: [
+              PageHeader(
+                icon: Icons.checklist,
+                title:
+                    '${store.tasks.where((t) => !t.done).length} tâche(s) à faire',
+                subtitle: 'Une à la fois, tu vas y arriver.',
+              ),
               for (final t in store.tasks)
                 Dismissible(
                   key: ValueKey(t.id),
@@ -47,7 +53,12 @@ class TasksScreen extends StatelessWidget {
                               ? const TextStyle(
                                   decoration: TextDecoration.lineThrough)
                               : null),
-                      subtitle: Text('${t.minutes} min'),
+                      subtitle: Text([
+                        '${t.minutes} min',
+                        ...store.goals
+                            .where((g) => g.id == t.goalId)
+                            .map((g) => g.title),
+                      ].join('  •  ')),
                     ),
                   ),
                 ),

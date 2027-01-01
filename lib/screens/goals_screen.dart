@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../brand.dart';
 import '../store.dart';
 import '../widgets.dart';
 
@@ -32,6 +33,13 @@ class GoalsScreen extends StatelessWidget {
     }
   }
 
+  String _summary(String goalId) {
+    final linked = store.tasks.where((t) => t.goalId == goalId).toList();
+    if (linked.isEmpty) return 'Aucune tâche liée pour le moment';
+    final done = linked.where((t) => t.done).length;
+    return '$done sur ${linked.length} tâche(s) terminée(s)';
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -52,18 +60,28 @@ class GoalsScreen extends StatelessWidget {
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 88),
             children: [
+              const PageHeader(
+                icon: Icons.emoji_events,
+                title: 'Vise haut',
+                subtitle: 'Chaque tâche cochée te rapproche du but.',
+              ),
               for (final g in store.goals)
                 Tile(
                   child: ListTile(
-                    leading: const Icon(Icons.flag),
+                    leading: const Icon(Icons.flag, color: yellow, size: 32),
                     title: Text(g.title),
-                    subtitle: Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: LinearProgressIndicator(
-                        value: store.progress(g),
-                        minHeight: 8,
-                        borderRadius: BorderRadius.circular(4),
-                      ),
+                    subtitle: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(height: 8),
+                        LinearProgressIndicator(
+                          value: store.progress(g),
+                          minHeight: 10,
+                          borderRadius: BorderRadius.circular(5),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(_summary(g.id)),
+                      ],
                     ),
                     trailing: IconButton(
                       icon: const Icon(Icons.delete_outline),

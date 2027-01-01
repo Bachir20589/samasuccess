@@ -45,6 +45,11 @@ class _SamaSuccessAppState extends State<SamaSuccessApp> {
       brightness: b,
     ).copyWith(
       surface: dark ? const Color(0xFF0B1220) : const Color(0xFFF5F7FB),
+      surfaceContainerHigh: dark ? const Color(0xFF172343) : Colors.white,
+      primary: dark ? const Color(0xFF34D36B) : const Color(0xFF15803D),
+      onPrimary: dark ? const Color(0xFF062B14) : Colors.white,
+      secondaryContainer:
+          dark ? const Color(0xFF1E4D3A) : const Color(0xFFD1FADF),
     );
     return ThemeData(
       useMaterial3: true,

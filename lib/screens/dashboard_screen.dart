@@ -46,6 +46,7 @@ class DashboardScreen extends StatelessWidget {
                 children: [
                   Text(
                       'Bienvenue dans SamaSuccess, là où tes ambitions peuvent devenir des réussites, inchallah ! 🚀',
+                      textAlign: TextAlign.center,
                       style: theme.textTheme.headlineSmall
                           ?.copyWith(fontWeight: FontWeight.bold)),
                   const SizedBox(height: 6),

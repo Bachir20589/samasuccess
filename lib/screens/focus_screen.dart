@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../brand.dart';
+
 /// Minuteur seul : le blocage réel des applications viendra en natif.
 class FocusScreen extends StatefulWidget {
   const FocusScreen({super.key});
@@ -64,9 +66,21 @@ class _FocusScreenState extends State<FocusScreen> {
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
-              SizedBox(
-                width: 240,
-                height: 240,
+              Container(
+                width: 260,
+                height: 260,
+                padding: const EdgeInsets.all(14),
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [green, navy],
+                  ),
+                  boxShadow: [
+                    BoxShadow(color: Color(0x5516A34A), blurRadius: 40),
+                  ],
+                ),
                 child: Stack(
                   alignment: Alignment.center,
                   children: [
@@ -75,17 +89,19 @@ class _FocusScreenState extends State<FocusScreen> {
                         value: running ? total / (_minutes * 60) : 1,
                         strokeWidth: 14,
                         strokeCap: StrokeCap.round,
-                        backgroundColor:
-                            theme.colorScheme.surfaceContainerHigh,
+                        color: yellow,
+                        backgroundColor: Colors.white24,
                       ),
                     ),
                     Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(time,
-                            style: theme.textTheme.displayMedium
-                                ?.copyWith(fontWeight: FontWeight.bold)),
-                        Text(running ? 'Reste concentré' : 'Prêt ?'),
+                            style: theme.textTheme.displayMedium?.copyWith(
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white)),
+                        Text(running ? 'Reste concentré' : 'Prêt ?',
+                            style: const TextStyle(color: Colors.white)),
                       ],
                     ),
                   ],
