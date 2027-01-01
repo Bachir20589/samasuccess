@@ -14,13 +14,27 @@ class SamaSuccessApp extends StatelessWidget {
 
   final Store store;
 
-  ThemeData _theme(Brightness b) => ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF0F766E),
-          brightness: b,
+  ThemeData _theme(Brightness b) {
+    final dark = b == Brightness.dark;
+    final scheme = ColorScheme.fromSeed(
+      seedColor: const Color(0xFF14B8A6),
+      brightness: b,
+    ).copyWith(
+      surface: dark ? const Color(0xFF0B1220) : const Color(0xFFF5F7FB),
+    );
+    return ThemeData(
+      useMaterial3: true,
+      colorScheme: scheme,
+      scaffoldBackgroundColor: scheme.surface,
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          minimumSize: const Size(140, 48),
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14)),
         ),
-      );
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../store.dart';
+import '../widgets.dart';
 
 class GoalsScreen extends StatelessWidget {
   const GoalsScreen({super.key, required this.store});
@@ -45,18 +46,30 @@ class GoalsScreen extends StatelessWidget {
         listenable: store,
         builder: (context, _) {
           if (store.goals.isEmpty) {
-            return const Center(child: Text('Définis ton premier objectif.'));
+            return const EmptyState(
+                icon: Icons.flag, text: 'Définis ton premier objectif.');
           }
           return ListView(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 88),
             children: [
               for (final g in store.goals)
-                ListTile(
-                  title: Text(g.title),
-                  subtitle: LinearProgressIndicator(value: store.progress(g)),
-                  trailing: IconButton(
-                    icon: const Icon(Icons.delete_outline),
-                    tooltip: 'Supprimer',
-                    onPressed: () => store.removeGoal(g),
+                Tile(
+                  child: ListTile(
+                    leading: const Icon(Icons.flag),
+                    title: Text(g.title),
+                    subtitle: Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: LinearProgressIndicator(
+                        value: store.progress(g),
+                        minHeight: 8,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                    trailing: IconButton(
+                      icon: const Icon(Icons.delete_outline),
+                      tooltip: 'Supprimer',
+                      onPressed: () => store.removeGoal(g),
+                    ),
                   ),
                 ),
             ],

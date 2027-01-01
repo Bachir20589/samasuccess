@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../store.dart';
+import '../widgets.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({
@@ -15,7 +16,6 @@ class DashboardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
     return Scaffold(
       appBar: AppBar(title: const Text('SamaSuccess')),
       body: ListenableBuilder(
@@ -32,54 +32,90 @@ class DashboardScreen extends StatelessWidget {
                 children: [
                   Text('Planifie. Concentre-toi. Réussis.',
                       style: theme.textTheme.titleMedium),
-                  const SizedBox(height: 16),
-                  Card(
-                    color: colors.primaryContainer,
-                    child: Padding(
-                      padding: const EdgeInsets.all(20),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            total == 0
-                                ? 'Aucune tâche pour le moment'
-                                : 'Tâches terminées : $done sur $total',
-                            style: theme.textTheme.titleLarge
-                                ?.copyWith(color: colors.onPrimaryContainer),
-                          ),
-                          const SizedBox(height: 12),
-                          LinearProgressIndicator(
-                            value: total == 0 ? 0 : done / total,
-                            minHeight: 10,
-                            borderRadius: BorderRadius.circular(5),
-                          ),
-                          const SizedBox(height: 16),
-                          FilledButton.icon(
+                  const SizedBox(height: 12),
+                  Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [Color(0xFF0F766E), Color(0xFF4338CA)],
+                      ),
+                      borderRadius: BorderRadius.circular(24),
+                    ),
+                    child: Column(
+                      children: [
+                        Row(
+                          children: [
+                            SizedBox(
+                              width: 88,
+                              height: 88,
+                              child: Stack(
+                                alignment: Alignment.center,
+                                children: [
+                                  Positioned.fill(
+                                    child: CircularProgressIndicator(
+                                      value: total == 0 ? 0 : done / total,
+                                      strokeWidth: 9,
+                                      strokeCap: StrokeCap.round,
+                                      color: Colors.white,
+                                      backgroundColor: Colors.white24,
+                                    ),
+                                  ),
+                                  Text(
+                                    '${total == 0 ? 0 : (done * 100 / total).round()} %',
+                                    style: theme.textTheme.titleLarge
+                                        ?.copyWith(color: Colors.white),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 20),
+                            Expanded(
+                              child: Text(
+                                total == 0
+                                    ? 'Prêt à commencer ?'
+                                    : 'Tâches terminées : $done sur $total',
+                                style: theme.textTheme.titleLarge?.copyWith(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+                        SizedBox(
+                          width: double.infinity,
+                          child: FilledButton.icon(
+                            style: FilledButton.styleFrom(
+                              backgroundColor: Colors.white,
+                              foregroundColor: const Color(0xFF134E4A),
+                            ),
                             onPressed: () => onOpenTab(3),
                             icon: const Icon(Icons.play_arrow),
                             label: const Text('Démarrer une session'),
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 20),
                   Text('À faire', style: theme.textTheme.titleMedium),
                   if (todo.isEmpty)
-                    ListTile(
+                    Tile(child: ListTile(
                       leading: const Icon(Icons.add_task),
                       title: Text(total == 0
                           ? 'Ajoute ta première tâche'
                           : 'Tout est terminé, bravo !'),
                       onTap: () => onOpenTab(1),
-                    ),
+                    )),
                   for (final t in todo.take(3))
-                    CheckboxListTile(
+                    Tile(child: CheckboxListTile(
                       value: false,
                       onChanged: (_) => store.toggle(t),
                       title: Text(t.title),
                       subtitle: Text('${t.minutes} min'),
-                    ),
+                    )),
                   if (todo.length > 3)
                     TextButton(
                       onPressed: () => onOpenTab(1),
@@ -88,19 +124,19 @@ class DashboardScreen extends StatelessWidget {
                   const SizedBox(height: 16),
                   Text('Objectifs', style: theme.textTheme.titleMedium),
                   if (store.goals.isEmpty)
-                    ListTile(
+                    Tile(child: ListTile(
                       leading: const Icon(Icons.flag_outlined),
                       title: const Text('Définis ton premier objectif'),
                       onTap: () => onOpenTab(2),
-                    ),
+                    )),
                   for (final g in store.goals)
-                    ListTile(
+                    Tile(child: ListTile(
                       title: Text(g.title),
                       subtitle:
                           LinearProgressIndicator(value: store.progress(g)),
                       trailing: Text('${(store.progress(g) * 100).round()} %'),
                       onTap: () => onOpenTab(2),
-                    ),
+                    )),
                 ],
               ),
             ),

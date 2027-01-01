@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../store.dart';
+import '../widgets.dart';
 
 class TasksScreen extends StatelessWidget {
   const TasksScreen({super.key, required this.store});
@@ -25,9 +26,11 @@ class TasksScreen extends StatelessWidget {
         listenable: store,
         builder: (context, _) {
           if (store.tasks.isEmpty) {
-            return const Center(child: Text('Ajoute ta première tâche.'));
+            return const EmptyState(
+                icon: Icons.add_task, text: 'Ajoute ta première tâche.');
           }
           return ListView(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 88),
             children: [
               for (final t in store.tasks)
                 Dismissible(
@@ -35,11 +38,17 @@ class TasksScreen extends StatelessWidget {
                   onDismissed: (_) => store.removeTask(t),
                   background: Container(
                       color: Theme.of(context).colorScheme.errorContainer),
-                  child: CheckboxListTile(
-                    value: t.done,
-                    onChanged: (_) => store.toggle(t),
-                    title: Text(t.title),
-                    subtitle: Text('${t.minutes} min'),
+                  child: Tile(
+                    child: CheckboxListTile(
+                      value: t.done,
+                      onChanged: (_) => store.toggle(t),
+                      title: Text(t.title,
+                          style: t.done
+                              ? const TextStyle(
+                                  decoration: TextDecoration.lineThrough)
+                              : null),
+                      subtitle: Text('${t.minutes} min'),
+                    ),
                   ),
                 ),
             ],
@@ -95,9 +104,9 @@ class _TaskFormState extends State<_TaskForm> {
           Wrap(
             spacing: 8,
             children: [
-              for (final m in [15, 25, 45, 60])
+              for (final m in [15, 25, 45, 60, 90])
                 ChoiceChip(
-                  label: Text('$m min'),
+                  label: Text(m == 90 ? '1 h 30' : '$m min'),
                   selected: _minutes == m,
                   onSelected: (_) => setState(() => _minutes = m),
                 ),

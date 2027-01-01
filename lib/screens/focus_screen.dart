@@ -50,40 +50,74 @@ class _FocusScreenState extends State<FocusScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final running = _timer != null;
     final total = (_left.inMilliseconds / 1000).ceil();
-    final mm = (total ~/ 60).toString().padLeft(2, '0');
+    final hh = total ~/ 3600;
+    final mm = ((total % 3600) ~/ 60).toString().padLeft(2, '0');
     final ss = (total % 60).toString().padLeft(2, '0');
+    final time = hh > 0 ? '$hh:$mm:$ss' : '$mm:$ss';
     return Scaffold(
       appBar: AppBar(title: const Text('Concentration')),
       body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text('$mm:$ss', style: Theme.of(context).textTheme.displayLarge),
-            const SizedBox(height: 16),
-            Wrap(
-              spacing: 8,
-              children: [
-                for (final m in [15, 25, 45, 60])
-                  ChoiceChip(
-                    label: Text('$m min'),
-                    selected: _minutes == m,
-                    onSelected: running
-                        ? null
-                        : (_) => setState(() {
-                              _minutes = m;
-                              _left = Duration(minutes: m);
-                            }),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 24),
-            FilledButton(
-              onPressed: running ? _stop : _start,
-              child: Text(running ? 'Arrêter' : 'Démarrer'),
-            ),
-          ],
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            children: [
+              SizedBox(
+                width: 240,
+                height: 240,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    Positioned.fill(
+                      child: CircularProgressIndicator(
+                        value: running ? total / (_minutes * 60) : 1,
+                        strokeWidth: 14,
+                        strokeCap: StrokeCap.round,
+                        backgroundColor:
+                            theme.colorScheme.surfaceContainerHigh,
+                      ),
+                    ),
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(time,
+                            style: theme.textTheme.displayMedium
+                                ?.copyWith(fontWeight: FontWeight.bold)),
+                        Text(running ? 'Reste concentré' : 'Prêt ?'),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 24),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                alignment: WrapAlignment.center,
+                children: [
+                  for (final m in [15, 25, 45, 60, 90])
+                    ChoiceChip(
+                      label: Text(m == 90 ? '1 h 30' : '$m min'),
+                      selected: _minutes == m,
+                      onSelected: running
+                          ? null
+                          : (_) => setState(() {
+                                _minutes = m;
+                                _left = Duration(minutes: m);
+                              }),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 24),
+              FilledButton.icon(
+                onPressed: running ? _stop : _start,
+                icon: Icon(running ? Icons.stop : Icons.play_arrow),
+                label: Text(running ? 'Arrêter' : 'Démarrer'),
+              ),
+            ],
+          ),
         ),
       ),
     );
