@@ -1,9 +1,6 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 
 import 'screens/home_screen.dart';
-import 'screens/splash_screen.dart';
 import 'store.dart';
 
 Future<void> main() async {
@@ -12,31 +9,10 @@ Future<void> main() async {
   runApp(SamaSuccessApp(store: store));
 }
 
-class SamaSuccessApp extends StatefulWidget {
+class SamaSuccessApp extends StatelessWidget {
   const SamaSuccessApp({super.key, required this.store});
 
   final Store store;
-
-  @override
-  State<SamaSuccessApp> createState() => _SamaSuccessAppState();
-}
-
-class _SamaSuccessAppState extends State<SamaSuccessApp> {
-  bool _loading = true;
-  Timer? _timer;
-
-  @override
-  void initState() {
-    super.initState();
-    _timer = Timer(const Duration(milliseconds: 2500),
-        () => setState(() => _loading = false));
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
-  }
 
   ThemeData _theme(Brightness b) {
     final dark = b == Brightness.dark;
@@ -75,12 +51,7 @@ class _SamaSuccessAppState extends State<SamaSuccessApp> {
       debugShowCheckedModeBanner: false,
       theme: _theme(Brightness.light),
       darkTheme: _theme(Brightness.dark),
-      home: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 400),
-        child: _loading
-            ? const SplashScreen()
-            : HomeScreen(store: widget.store),
-      ),
+      home: HomeScreen(store: store),
     );
   }
 }

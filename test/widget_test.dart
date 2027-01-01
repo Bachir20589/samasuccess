@@ -22,8 +22,6 @@ void main() {
 
   testWidgets("l'application démarre", (tester) async {
     await tester.pumpWidget(SamaSuccessApp(store: await Store.load()));
-    // Écran de chargement, puis accueil.
-    await tester.pump(const Duration(seconds: 3));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Démarrer une session'));
