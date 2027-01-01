@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../store.dart';
+import 'dashboard_screen.dart';
 import 'focus_screen.dart';
 import 'goals_screen.dart';
 import 'tasks_screen.dart';
@@ -24,6 +25,10 @@ class _HomeScreenState extends State<HomeScreen> {
       body: IndexedStack(
         index: _index,
         children: [
+          DashboardScreen(
+            store: widget.store,
+            onOpenTab: (i) => setState(() => _index = i),
+          ),
           TasksScreen(store: widget.store),
           GoalsScreen(store: widget.store),
           const FocusScreen(),
@@ -33,6 +38,7 @@ class _HomeScreenState extends State<HomeScreen> {
         selectedIndex: _index,
         onDestinationSelected: (i) => setState(() => _index = i),
         destinations: const [
+          NavigationDestination(icon: Icon(Icons.home), label: 'Accueil'),
           NavigationDestination(icon: Icon(Icons.checklist), label: 'Tâches'),
           NavigationDestination(icon: Icon(Icons.flag), label: 'Objectifs'),
           NavigationDestination(icon: Icon(Icons.timer), label: 'Focus'),

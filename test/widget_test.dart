@@ -22,6 +22,10 @@ void main() {
 
   testWidgets("l'application démarre", (tester) async {
     await tester.pumpWidget(SamaSuccessApp(store: await Store.load()));
-    expect(find.text('Mes tâches'), findsOneWidget);
+    expect(find.text('Planifie. Concentre-toi. Réussis.'), findsOneWidget);
+
+    await tester.tap(find.text('Démarrer une session'));
+    await tester.pumpAndSettle();
+    expect(find.text('Concentration'), findsOneWidget);
   });
 }
